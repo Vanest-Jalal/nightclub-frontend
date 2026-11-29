@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GoArrowLeft } from "react-icons/go";
 import PageHero from "@/components/shared/PageHero";
 import EventDetail from "@/components/shared/event-detail/EventDetail";
+import CommentList from "@/components/shared/event-detail/CommentList";
 import CommentForm from "@/components/shared/event-detail/CommentForm";
 import { Suspense } from "react";
 
@@ -36,6 +37,7 @@ async function FetchEvent({ params }) {
       </div>
 
       <EventDetail event={event} />
+      <CommentList eventId={event.id} />
       <CommentForm />
     </main>
   );
