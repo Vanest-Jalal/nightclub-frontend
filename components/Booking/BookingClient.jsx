@@ -8,7 +8,10 @@ const BookingClient = () => {
 
   return (
     <>
-      <TableMap setSelectedTable={setSelectedTable} />
+      <TableMap
+        setSelectedTable={setSelectedTable}
+        selectedTable={selectedTable}
+      />
 
       <BookingForm selectedTable={selectedTable} />
     </>

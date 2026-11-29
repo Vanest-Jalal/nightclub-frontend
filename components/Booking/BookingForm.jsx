@@ -35,7 +35,12 @@ const BookingForm = ({ selectedTable }) => {
         className="border p-3 my-2 ml-3 mr-3 placeholder:text-white"
       />
 
-      {/* choose your night */}
+      <input
+        type="date"
+        name="date"
+        required
+        className="border p-3 my-2 ml-3 mr-3 placeholder:text-white"
+      />
 
       <input
         type="tel"
