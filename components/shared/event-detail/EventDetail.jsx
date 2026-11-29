@@ -3,16 +3,17 @@ import Image from "next/image";
 import AnimatedButton from "../events/AnimatedButton";
 
 const EventDetail = ({ event }) => {
-    
+
     return (
-        <section>
+        <section className="lg:px-32 lg:grid lg:grid-cols-[3fr_2fr] lg:gap-12">
            <Image
             src={`${process.env.NEXT_PUBLIC_API_URL}${event.heroAsset.url}`}
             alt={event.heroAsset.alt}
              width={event.heroAsset.width}
-            height={event.heroAsset.height}
+            height={event.heroAsset.height} 
+            className="lg:w-full lg:aspect-video object-cover"
             />
-           <div className="px-6 pt-9">
+           <div className="px-6 pt-9 lg:row-span-2">
              <h2 className="uppercase">{event.title}</h2>
 
 
@@ -29,17 +30,17 @@ const EventDetail = ({ event }) => {
                 })}
                 {" | "}
                 </span>
-                DOORS OPEN {" "}
-                {new Date(event.doorsOpen).toLocaleTimeString("en-GB",{
+                DOORS OPEN AT {new Date(event.doorsOpen).toLocaleTimeString("en-GB",{
                     hour: "2-digit",
                     minute: "2-digit",
                 })}
             </h3>
+
             <p className="text-gray-400 mb-8">{event.excerpt}</p>
             
             <section className="mb-8">
                 <h3 className="mb-4">EVENT DETAILS</h3>
-                <div className=" grid grid-cols-2 gap-4">
+                <div className=" grid grid-cols-2 gap-4 ">
                 <p><span className="block text-pink-500">LOCATION</span> {event.location}</p>
                 <p><span className="block text-pink-500">CATEGORY</span> {event.category}</p>
                 <p><span className="block text-pink-500">AGE LIMIT</span> {event.ageLimit}</p>
@@ -47,7 +48,8 @@ const EventDetail = ({ event }) => {
                 </div>
             </section>
             
-            <div className="w-fit mb-12">
+            <div className="w-fit mb-12 lg:-mt-20">
+
             <AnimatedButton>
               <Link
                 href={`/booking?eventId=${event.id}`}
@@ -79,10 +81,13 @@ const EventDetail = ({ event }) => {
                     </li>
                 ))}
              </ul>
-
-              <h3 className="mb-4">ABOUT THE EVENT</h3>
-              <p className="text-gray-400 whitespace-pre-line">{event.content}</p>
               </div>
+             
+            <section className="px-6 lg:px-0">
+             <h3 className="mb-4">ABOUT THE EVENT</h3>
+              <p className="text-gray-400 whitespace-pre-line">{event.content}</p>
+              </section>
+             
 
         </section>
     ); }
