@@ -37,7 +37,9 @@ const tracks = [
   },
 ];
 
+/* Musikafspiller */
 export default function MusicPlayer() {
+  /* Afspillerens state */
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -46,6 +48,7 @@ export default function MusicPlayer() {
   const activeTrack = tracks[activeIndex];
   const audioRef = useRef(null);
 
+  /* Afspilning */
   function playMusic() {
     audioRef.current.play();
   }
@@ -62,6 +65,7 @@ export default function MusicPlayer() {
     }
   }
 
+  /* Tidsformatering */
   function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
@@ -76,6 +80,24 @@ export default function MusicPlayer() {
     return `${formattedMinutes}:${formattedSeconds}`;
   }
 
+  /* Musiknavigation */
+  function nextTrack() {
+    setActiveIndex(
+      activeIndex === tracks.length - 1
+        ? 0
+        : activeIndex + 1,
+    );
+  }
+
+  function previousTrack() {
+    setActiveIndex(
+      activeIndex === 0
+        ? tracks.length - 1
+        : activeIndex - 1,
+    );
+  }
+
+  /* Musiktidslinje */
   function handleSeek(event) {
     const newTime = Number(event.target.value);
     audioRef.current.currentTime = newTime;
@@ -86,10 +108,13 @@ export default function MusicPlayer() {
     <section>
       {/* Overskrift + pink gradient */}
       <SectionHeading title="Night Club Track" />
+      {/* Musiknummer */}
       <h3>{activeTrack.title}</h3>
+      {/* Tidsvisning */}
       <p>
         {formatTime(currentTime)} / {formatTime(duration)}
       </p>
+      {/* Lydafspiller */}
       <audio
         ref={audioRef}
         src={activeTrack.src}
@@ -102,6 +127,7 @@ export default function MusicPlayer() {
           setCurrentTime(audioRef.current.currentTime)
         }
       />
+      {/* Tidslinje */}
       <input
         aria-label="Playback position"
         className="accent-(--color-pink-500)"
@@ -111,6 +137,21 @@ export default function MusicPlayer() {
         value={currentTime}
         onChange={handleSeek}
       />
+
+      {/* Afspilningsknapper */}
+      <button
+        type="button"
+        aria-label="Previous track"
+        onClick={previousTrack}
+      >
+        <Image
+          src="/assets/icon/skip-back.svg"
+          alt=""
+          width={32}
+          height={32}
+        />
+      </button>
+
       <button
         type="button"
         aria-label={
@@ -129,6 +170,21 @@ export default function MusicPlayer() {
           height="48"
         />
       </button>
+
+      <button
+        type="button"
+        aria-label="Next track"
+        onClick={nextTrack}
+      >
+        <Image
+          src="/assets/icon/skip-forward.svg"
+          alt=""
+          width={32}
+          height={32}
+        />
+      </button>
+
+      {/* Kunstnerbillede */}
       <Image
         src={activeTrack.image}
         alt={activeTrack.alt}
