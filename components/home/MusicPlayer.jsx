@@ -44,7 +44,11 @@ export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+
   const activeTrack = tracks[activeIndex];
+  const galleryTrack = tracks[galleryIndex];
   const audioRef = useRef(null);
   const shouldPlay = useRef(false);
 
@@ -53,9 +57,6 @@ export default function MusicPlayer() {
       playMusic();
     }
   }, [activeIndex]);
-
-  /* Volume */
-  const [volume, setVolume] = useState(1);
 
   /* Afspilning */
   function playMusic() {
@@ -120,6 +121,32 @@ export default function MusicPlayer() {
     const newVolume = Number(event.target.value);
     audioRef.current.volume = newVolume;
     setVolume(newVolume);
+  }
+
+  /* Gallerinavigation */
+  function nextGalleryTrack() {
+    setGalleryIndex(
+      galleryIndex === tracks.length - 1
+        ? 0
+        : galleryIndex + 1,
+    );
+  }
+
+  function previousGalleryTrack() {
+    setGalleryIndex(
+      galleryIndex === 0
+        ? tracks.length - 1
+        : galleryIndex - 1,
+    );
+  }
+
+  function selectGalleryTrack() {
+    if (galleryIndex === activeIndex) {
+      playMusic();
+    } else {
+      shouldPlay.current = true;
+      setActiveIndex(galleryIndex);
+    }
   }
 
   return (
@@ -214,13 +241,63 @@ export default function MusicPlayer() {
         onChange={handleVolume}
       />
 
-      {/* Kunstnerbillede */}
+      {/* Kunstnerbillede
       <Image
         src={activeTrack.image}
         alt={activeTrack.alt}
         width={activeTrack.width}
         height={activeTrack.height}
-      />
+      /> */}
+
+      {/* Kunstnergalleri */}
+      <div>
+        <Image
+          src={galleryTrack.image}
+          alt={galleryTrack.alt}
+          width={galleryTrack.width}
+          height={galleryTrack.height}
+        />
+        {galleryTrack.title}
+
+        <button
+          type="button"
+          aria-label="Previous artist"
+          onClick={previousGalleryTrack}
+        >
+          <Image
+            src="/assets/icon/chevron-left.svg"
+            alt=""
+            width={24}
+            height={24}
+          />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Next artist"
+          onClick={nextGalleryTrack}
+        >
+          <Image
+            src="/assets/icon/chevron-right.svg"
+            alt=""
+            width={24}
+            height={24}
+          />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Play selected track"
+          onClick={selectGalleryTrack}
+        >
+          <Image
+            src="/assets/icon/Play_btn.svg"
+            alt=""
+            width={88}
+            height={88}
+          />
+        </button>
+      </div>
     </section>
   );
 }
