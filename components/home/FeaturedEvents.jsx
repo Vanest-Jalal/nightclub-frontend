@@ -3,6 +3,7 @@
 import { useState } from "react";
 import FeaturedEventCard from "./FeaturedEventCard";
 import SectionHeading from "../shared/SectionHeading";
+import SliderIndicators from "../shared/SliderIndicators";
 
 /* Featured Events */
 export default function FeaturedEvents({ featuredEvents }) {
@@ -23,22 +24,11 @@ export default function FeaturedEvents({ featuredEvents }) {
       />
 
       {/* Slidernavigation */}
-      <div className="flex justify-center gap-3 mt-6">
-        {featuredEvents.map((event, index) => (
-          <button
-            type="button"
-            key={event.id}
-            aria-label={event.title}
-            onClick={() => setActiveIndex(index)}
-            className={`w-3 h-3
-            ${
-              index === activeIndex
-                ? "bg-(--color-pink-500)"
-                : "bg-(--color-white)"
-            }`}
-          ></button>
-        ))}
-      </div>
+      <SliderIndicators
+        items={featuredEvents}
+        activeIndex={activeIndex}
+        setActiveIndex={setActiveIndex}
+      />
     </section>
   );
 }
