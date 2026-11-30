@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import SectionHeading from "../shared/SectionHeading";
 
 /* Musiknumre */
@@ -44,9 +44,18 @@ export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-
   const activeTrack = tracks[activeIndex];
   const audioRef = useRef(null);
+  const shouldPlay = useRef(false);
+
+  useEffect(() => {
+    if (shouldPlay.current) {
+      playMusic();
+    }
+  }, [activeIndex]);
+
+  /* Volume */
+  const [volume, setVolume] = useState(1);
 
   /* Afspilning */
   function playMusic() {
@@ -82,6 +91,7 @@ export default function MusicPlayer() {
 
   /* Musiknavigation */
   function nextTrack() {
+    shouldPlay.current = isPlaying;
     setActiveIndex(
       activeIndex === tracks.length - 1
         ? 0
@@ -90,6 +100,7 @@ export default function MusicPlayer() {
   }
 
   function previousTrack() {
+    shouldPlay.current = isPlaying;
     setActiveIndex(
       activeIndex === 0
         ? tracks.length - 1
@@ -102,6 +113,13 @@ export default function MusicPlayer() {
     const newTime = Number(event.target.value);
     audioRef.current.currentTime = newTime;
     setCurrentTime(newTime);
+  }
+
+  /* Lydstyrke */
+  function handleVolume(event) {
+    const newVolume = Number(event.target.value);
+    audioRef.current.volume = newVolume;
+    setVolume(newVolume);
   }
 
   return (
@@ -183,6 +201,18 @@ export default function MusicPlayer() {
           height={32}
         />
       </button>
+
+      {/* Lydstyrke */}
+      <input
+        className="accent-(--color-pink-500)"
+        type="range"
+        aria-label="Volume"
+        min={0}
+        max={1}
+        step={0.01}
+        value={volume}
+        onChange={handleVolume}
+      />
 
       {/* Kunstnerbillede */}
       <Image
