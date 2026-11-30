@@ -40,6 +40,8 @@ const tracks = [
 export default function MusicPlayer() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
 
   const activeTrack = tracks[activeIndex];
   const audioRef = useRef(null);
@@ -60,18 +62,55 @@ export default function MusicPlayer() {
     }
   }
 
+  function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+    const formattedMinutes = String(minutes).padStart(
+      2,
+      "0",
+    );
+    const formattedSeconds = String(
+      remainingSeconds,
+    ).padStart(2, "0");
+
+    return `${formattedMinutes}:${formattedSeconds}`;
+  }
+
+  function handleSeek(event) {
+    const newTime = Number(event.target.value);
+    audioRef.current.currentTime = newTime;
+    setCurrentTime(newTime);
+  }
+
   return (
     <section>
       {/* Overskrift + pink gradient */}
       <SectionHeading title="Night Club Track" />
       <h3>{activeTrack.title}</h3>
+      <p>
+        {formatTime(currentTime)} / {formatTime(duration)}
+      </p>
       <audio
         ref={audioRef}
         src={activeTrack.src}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onLoadedMetadata={() =>
+          setDuration(audioRef.current.duration)
+        }
+        onTimeUpdate={() =>
+          setCurrentTime(audioRef.current.currentTime)
+        }
       />
-
+      <input
+        aria-label="Playback position"
+        className="accent-(--color-pink-500)"
+        type="range"
+        min={0}
+        max={duration}
+        value={currentTime}
+        onChange={handleSeek}
+      />
       <button
         type="button"
         aria-label={
@@ -90,7 +129,6 @@ export default function MusicPlayer() {
           height="48"
         />
       </button>
-
       <Image
         src={activeTrack.image}
         alt={activeTrack.alt}
