@@ -23,7 +23,7 @@ export default function FeaturedEvents({ featuredEvents }) {
         event={featuredEvents[activeIndex]}
       />
 
-      {/* Slidernavigation */}
+      {/* Sliderindikatorer */}
       <SliderIndicators
         items={featuredEvents}
         activeIndex={activeIndex}

@@ -1,5 +1,4 @@
-/* Slidernavigation */
-
+/* Sliderindikatorer */
 export default function SliderIndicators({
   items,
   activeIndex,
@@ -11,7 +10,7 @@ export default function SliderIndicators({
         <button
           type="button"
           key={item.id}
-          aria-label={item.title}
+          aria-label={item.title || item.name}
           onClick={() => setActiveIndex(index)}
           className={`w-3 h-3
             ${

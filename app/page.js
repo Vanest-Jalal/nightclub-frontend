@@ -6,6 +6,7 @@ import FeaturedEvents from "../components/home/FeaturedEvents";
 import Gallery from "../components/home/Gallery";
 import MusicPlayer from "../components/home/MusicPlayer";
 import LatestVideo from "../components/home/LatestVideo";
+import Testimonials from "../components/home/Testimonials";
 
 /* Forside */
 export default async function Home() {
@@ -39,6 +40,20 @@ export default async function Home() {
   }
 
   const gallery = await galleryResponse.json();
+
+  /* Testimonials */
+  const testimonialsResponse = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/testimonials`,
+    {
+      cache: "no-store",
+    },
+  );
+
+  if (!testimonialsResponse.ok) {
+    throw new Error("Kunne ikke hente testimonials");
+  }
+
+  const testimonials = await testimonialsResponse.json();
 
   return (
     <main>
@@ -119,6 +134,8 @@ export default async function Home() {
       <MusicPlayer />
 
       <LatestVideo />
+
+      <Testimonials testimonials={testimonials} />
     </main>
   );
 }
