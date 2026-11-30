@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SliderNavigation from "../shared/SliderNavigation";
 
 /* Kunstnergalleri */
 export default function ArtistGallery({
@@ -41,35 +42,10 @@ export default function ArtistGallery({
         <div className="absolute bottom-0 right-0 w-14 h-14 bg-(--color-pink-500) [clip-path:polygon(100%_0,100%_100%,0_100%)]"></div>
       </div>
 
-      <div className="flex justify-center gap-4 mt-8">
-        <button
-          type="button"
-          aria-label="Previous artist"
-          className="border border-(--color-white) p-3"
-          onClick={previousGalleryTrack}
-        >
-          <Image
-            src="/assets/icon/chevron-left.svg"
-            alt=""
-            width={24}
-            height={24}
-          />
-        </button>
-
-        <button
-          type="button"
-          aria-label="Next artist"
-          className="border border-(--color-white) p-3"
-          onClick={nextGalleryTrack}
-        >
-          <Image
-            src="/assets/icon/chevron-right.svg"
-            alt=""
-            width={24}
-            height={24}
-          />
-        </button>
-      </div>
+      <SliderNavigation
+        onPrevious={previousGalleryTrack}
+        onNext={nextGalleryTrack}
+      />
     </div>
   );
 }
