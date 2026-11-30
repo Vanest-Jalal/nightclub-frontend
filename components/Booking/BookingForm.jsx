@@ -1,6 +1,6 @@
 const BookingForm = ({ selectedTable }) => {
   return (
-    <form className="flex flex-col gap-5 px-3">
+    <form className="grid grid-cols-1 md:grid-cols-2 gap-5 px-3">
       <input
         type="text"
         name="name"
@@ -35,12 +35,14 @@ const BookingForm = ({ selectedTable }) => {
         className="border p-3 my-2 ml-3 mr-3 placeholder:text-white"
       />
 
-      <input
-        type="date"
-        name="date"
+      <select
+        id="eventDate"
+        name="eventDate"
         required
         className="border p-3 my-2 ml-3 mr-3 placeholder:text-white"
-      />
+      >
+        <option value="">Pick a date</option>
+      </select>
 
       <input
         type="tel"
@@ -58,7 +60,7 @@ const BookingForm = ({ selectedTable }) => {
         className="border p-3 my-2 ml-3 mr-3 placeholder:text-white"
       />
 
-      <button type="submit" className="place-self-end border-y my-2 mr-4>">
+      <button type="submit" className="place-self-end border-y my-2 mr-4">
         RESERVE
       </button>
     </form>

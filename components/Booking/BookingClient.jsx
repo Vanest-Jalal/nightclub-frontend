@@ -3,7 +3,7 @@ import { useState } from "react";
 import BookingForm from "./BookingForm";
 import TableMap from "./TableMap";
 
-const BookingClient = () => {
+const BookingClient = ({ events }) => {
   const [selectedTable, setSelectedTable] = useState(null);
 
   return (
@@ -13,7 +13,7 @@ const BookingClient = () => {
         selectedTable={selectedTable}
       />
 
-      <BookingForm selectedTable={selectedTable} />
+      <BookingForm selectedTable={selectedTable} events={events} />
     </>
   );
 };

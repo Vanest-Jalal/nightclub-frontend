@@ -21,7 +21,7 @@ const TableMap = ({ setSelectedTable, selectedTable }) => {
   ];
 
   return (
-    <ul className="grid grid-cols-3 gap-3">
+    <ul className="grid grid-cols-3 md:grid-cols-5 gap-3">
       {tables.map((table) => (
         <li key={table.number}>
           <button
