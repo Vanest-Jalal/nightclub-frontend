@@ -151,15 +151,14 @@ export default function MusicPlayer() {
   }
 
   return (
-    <section>
+    <section className="py-12 px-6">
       {/* Overskrift + pink gradient */}
       <SectionHeading title="Night Club Track" />
       {/* Musiknummer */}
-      <h3>{activeTrack.title}</h3>
-      {/* Tidsvisning */}
-      <p>
-        {formatTime(currentTime)} / {formatTime(duration)}
-      </p>
+      <h3 className="uppercase text-center text-(length:--font-size-event-meta) mb-8">
+        {activeTrack.title}
+      </h3>
+
       {/* Lydafspiller */}
       <audio
         ref={audioRef}
@@ -176,7 +175,7 @@ export default function MusicPlayer() {
       {/* Tidslinje */}
       <input
         aria-label="Playback position"
-        className="accent-(--color-pink-500)"
+        className="w-full accent-(--color-pink-500)"
         type="range"
         min={0}
         max={duration}
@@ -184,55 +183,60 @@ export default function MusicPlayer() {
         onChange={handleSeek}
       />
 
+      {/* Tidsvisning */}
+      <p className="text-center mt-4">
+        {formatTime(currentTime)} / {formatTime(duration)}
+      </p>
+
       {/* Afspilningsknapper */}
-      <button
-        type="button"
-        aria-label="Previous track"
-        onClick={previousTrack}
-      >
-        <Image
-          src="/assets/icon/skip-back.svg"
-          alt=""
-          width={32}
-          height={32}
-        />
-      </button>
-
-      <button
-        type="button"
-        aria-label={
-          isPlaying ? "Pause music" : "Play music"
-        }
-        onClick={handleClick}
-      >
-        <Image
-          src={
-            isPlaying
-              ? "/assets/icon/circle-pause.svg"
-              : "/assets/icon/circle-play.svg"
+      <div className="flex items-center justify-center gap-6 mt-8">
+        <button
+          type="button"
+          aria-label="Previous track"
+          onClick={previousTrack}
+        >
+          <Image
+            src="/assets/icon/skip-back.svg"
+            alt=""
+            width={32}
+            height={32}
+          />
+        </button>
+        <button
+          type="button"
+          aria-label={
+            isPlaying ? "Pause music" : "Play music"
           }
-          alt=""
-          width="48"
-          height="48"
-        />
-      </button>
-
-      <button
-        type="button"
-        aria-label="Next track"
-        onClick={nextTrack}
-      >
-        <Image
-          src="/assets/icon/skip-forward.svg"
-          alt=""
-          width={32}
-          height={32}
-        />
-      </button>
+          onClick={handleClick}
+        >
+          <Image
+            src={
+              isPlaying
+                ? "/assets/icon/circle-pause.svg"
+                : "/assets/icon/circle-play.svg"
+            }
+            alt=""
+            width="48"
+            height="48"
+          />
+        </button>
+        <button
+          type="button"
+          aria-label="Next track"
+          onClick={nextTrack}
+        >
+          <Image
+            src="/assets/icon/skip-forward.svg"
+            alt=""
+            width={32}
+            height={32}
+          />
+        </button>
+      </div>
 
       {/* Lydstyrke */}
       <input
-        className="accent-(--color-pink-500)"
+        className="accent-(--color-pink-500) mt-8 mb-10 w-full"
         type="range"
         aria-label="Volume"
         min={0}
