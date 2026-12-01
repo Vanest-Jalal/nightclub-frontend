@@ -10,11 +10,21 @@ export default async function BookingPage() {
   }
 
   const events = await response.json();
+
+  const reservationsResponse = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/reservations`,
+    { cache: "no-store" },
+  );
+
+  const reservations = reservationsResponse.ok
+    ? await reservationsResponse.json()
+    : [];
+
   console.log(events[0]);
   return (
     <main>
       <h1 className="my-3 ml-5">BOOK TABLE</h1>
-      <BookingClient events={events} />
+      <BookingClient events={events} reservations={reservations} />
     </main>
   );
 }

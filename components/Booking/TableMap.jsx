@@ -1,4 +1,4 @@
-const TableMap = ({ setSelectedTable, selectedTable }) => {
+const TableMap = ({ setSelectedTable, selectedTable, bookedTables }) => {
   function handleClick(tableNumber) {
     setSelectedTable(tableNumber);
   }
@@ -22,23 +22,31 @@ const TableMap = ({ setSelectedTable, selectedTable }) => {
 
   return (
     <ul className="grid grid-cols-3 md:grid-cols-5 gap-3">
-      {tables.map((table) => (
-        <li key={table.number}>
-          <button
-            className={`w-full p-3 border-2 ${
-              selectedTable === table.number
-                ? "border-pink-500"
-                : "border-transparent"
-            }`}
+      {tables.map((table) => {
+        const isBooked = bookedTables.includes(table.number);
 
-            onClick={() => handleClick(table.number)}
-            aria-pressed={selectedTable === table.number}
-          >
-            {table.number}
-            <img src={table.image} alt="" />
-          </button>
-        </li>
-      ))}
+        return (
+          <li key={table.number}>
+            <button
+              type="button"
+              disabled={isBooked}
+              className={`w-full p-3 border-2 ${
+                isBooked
+                  ? "opacity-30 cursor-not-allowed border-transparent"
+                  : selectedTable === table.number
+                    ? "border-pink-500"
+                    : "border-transparent"
+              }`}
+              onClick={() => handleClick(table.number)}
+              aria-pressed={selectedTable === table.number}
+              aria-label={`Table ${table.number}${isBooked ? ", booked" : ", available"}`}
+            >
+              {table.number}
+              <img src={table.image} alt="" />
+            </button>
+          </li>
+        );
+      })}
     </ul>
   );
 };
