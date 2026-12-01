@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { uppercase } from "zod";
 
 const CommentList = ({ eventId }) => {
   return (
@@ -24,23 +25,25 @@ const FetchComments = async ({ eventId }) => {
   }
 
   return (
-    <section>
-      <h2>{comments.length} Comments</h2>
+    <section className="px-6 pt-16" >
+      <h2 className="mb-7">{comments.length} COMMENTS</h2>
       {comments.length === 0 && <p>No comments have been posted yet.</p>}
 
       {comments.map((comment) => (
-        <article key={comment.id}>
-          <h3>
-            {comment.name} - </h3>
+        <article key={comment.id} className="mb-8">
+          <h3 className="text-lg inline">
+            {comment.name}</h3> - <span className="text-pink-500">
             Posted {new Date(comment.date).toLocaleDateString("en-GB", {
             day: "2-digit",
             month: "short",
             year: "numeric",
           }).toLowerCase()}
-          <p>{comment.content}</p>
+          </span>
+          <p className="mt-4">{comment.content}</p>
         </article>
       ))}
     </section>
+    
   );
 };
 
