@@ -5,6 +5,7 @@ import { useState } from "react";
 export default function Newsletter() {
   const [message, setMessage] = useState("");
 
+  /* Håndtering af submit */
   async function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -20,6 +21,7 @@ export default function Newsletter() {
         },
       );
 
+      /* Feedback baseret på API'ets svar */
       if (response.ok) {
         setMessage(
           "You're on the list! Stay tuned for the latest nightclub news.",
@@ -35,7 +37,7 @@ export default function Newsletter() {
           "Unable to complete your subscription. Please try again later.",
         );
       }
-    } catch (error) {
+    } catch {
       setMessage(
         "Unable to connect. Please try again later.",
       );
@@ -43,11 +45,11 @@ export default function Newsletter() {
   }
 
   return (
-    <section className="py-10 px-6 text-center bg-(--color-black)">
-      <h2 className="uppercase text-(length:--font-size-event-meta) font-(--font-weight-medium)">
+    <section className="py-10 px-6 text-center bg-(--color-black) font-(--font-weight-medium)">
+      <h2 className="uppercase text-(length:--font-size-event-meta) lg:text-(length:--font-size-nav)">
         Want The Latest Night Club News
       </h2>
-      <p className="mt-6 max-w-60 mx-auto font-(--font-weight-medium)">
+      <p className="mt-6 max-w-60 mx-auto font-(--font-weight-medium) lg:text-(length:--font-size-body) lg:max-w-none">
         Subscribe to our newsletter and never miss an
         <span className="text-(--color-pink-500)">
           {" "}
@@ -57,7 +59,7 @@ export default function Newsletter() {
 
       {/* Email */}
       <form
-        className="flex flex-col items-center gap-5 mt-10"
+        className="flex flex-col items-center gap-5 mt-10 lg:flex-row lg:max-w-3xl lg:mx-auto"
         onSubmit={handleSubmit}
       >
         <input
@@ -66,17 +68,18 @@ export default function Newsletter() {
           name="email"
           placeholder="Enter Your Email"
           required
-          className="w-full border-b-2 p-3 placeholder:text-(--color-white) font-(--font-weight-medium)"
+          className="w-full border-b-2 p-3 placeholder:text-(--color-white)"
         />
         {/* Subscribe */}
         <button
           type="submit"
-          className="uppercase border-y-2 py-3 px-8 font-(--font-weight-medium)"
+          className="uppercase border-y-2 py-3 px-8"
         >
           Subscribe
         </button>
-        <p>{message}</p>
       </form>
+      {/* Feedback til brugeren*/}
+      <p>{message}</p>
     </section>
   );
 }
