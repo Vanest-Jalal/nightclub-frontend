@@ -7,6 +7,7 @@ import Gallery from "../components/home/Gallery";
 import MusicPlayer from "../components/home/MusicPlayer";
 import LatestVideo from "../components/home/LatestVideo";
 import Testimonials from "../components/home/Testimonials";
+import Newsletter from "../components/home/Newsletter";
 
 /* Forside */
 export default async function Home() {
@@ -136,6 +137,8 @@ export default async function Home() {
       <LatestVideo />
 
       <Testimonials testimonials={testimonials} />
+
+      <Newsletter />
     </main>
   );
 }
