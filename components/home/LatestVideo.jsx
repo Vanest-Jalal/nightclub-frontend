@@ -39,7 +39,7 @@ export default function LatestVideo() {
     <section className="py-12 px-6 bg-[url(/assets/bg/pattern_small.jpg)] bg-cover bg-center">
       <SectionHeading title="Latest Video" />
       {/* Videoafspiller */}
-      <div className="relative">
+      <div className="relative lg:max-w-5xl lg:mx-auto">
         <video
           src={activeVideo.src}
           controls
