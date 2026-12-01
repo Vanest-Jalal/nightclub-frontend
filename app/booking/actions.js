@@ -1,6 +1,6 @@
 "use server";
 
-import { z } from zod;
+import { z } from "zod";
 
 const reservationSchema = z.object({
   name: z.string().trim().min(2),
@@ -22,7 +22,7 @@ export async function createReservation(reservation) {
     };
   }
 
-    try {
+  try {
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/reservations`,
       {
@@ -35,10 +35,10 @@ export async function createReservation(reservation) {
           table: String(result.data.table),
           guests: String(result.data.guests),
         }),
-      }
+      },
     );
 
-     if (response.status === 409) {
+    if (response.status === 409) {
       return {
         success: false,
         message: "This table is already booked. Please choose another.",
@@ -52,7 +52,7 @@ export async function createReservation(reservation) {
       };
     }
 
-        return {
+    return {
       success: true,
       message: "Your table has been reserved!",
     };
