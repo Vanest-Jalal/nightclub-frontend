@@ -35,7 +35,7 @@ export default function Testimonials({ testimonials }) {
         </h3>
 
         {/* Anmeldelse */}
-        <p className="text-(--color-gray-400)">
+        <p className="text-(--color-gray-400) lg:max-w-4xl mx-auto">
           {activeTestimonial.content}
         </p>
 
