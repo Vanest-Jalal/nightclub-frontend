@@ -2,9 +2,15 @@ import { z } from "zod";
 import { toast } from "sonner";
 
 const reservationSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z.string().trim().min(2, "Name must be at least 2 characters"),
   email: z.email("Please enter a valid email address"),
+  guests: z.coerce.number().int().min(1, "Please enter at least 1 guest"),
+  phone: z.string().trim().min(6, "Please enter a valid phone number"),
+  table: z.coerce.number().int().min(1, "Please select a table"),
+  date: z.string().min(1, "Please select an event"),
+  eventId: z.number().int().positive(),
 });
+
 const BookingForm = ({
   selectedTable,
   events,
@@ -14,6 +20,10 @@ const BookingForm = ({
   const event = events.find((event) => event.id === Number(selectedEvent));
   function handleSubmit(e) {
     e.preventDefault();
+    if (!event) {
+      toast.error("Please select an event");
+      return;
+    }
     const formData = new FormData(e.currentTarget);
     const reservation = {
       name: formData.get("name"),
@@ -21,7 +31,17 @@ const BookingForm = ({
       guests: formData.get("guests"),
       phone: formData.get("phone"),
       table: formData.get("table"),
+      date: event?.date,
+      eventId: event?.id,
     };
+
+    const result = reservationSchema.safeParse(reservation);
+
+    console.log(result);
+    if (!result.success) {
+      toast.error("Please check your booking details");
+      return;
+    }
   }
   return (
     <form
@@ -101,7 +121,6 @@ const BookingForm = ({
         type="text"
         name="your-comment"
         placeholder="Your Comment"
-        required
         className="border p-3 min-h-40 placeholder:text-white md:col-span-2"
       />
 
