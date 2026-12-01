@@ -18,12 +18,25 @@ const BookingForm = ({
   setSelectedEvent,
 }) => {
   const event = events.find((event) => event.id === Number(selectedEvent));
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+
     if (!event) {
       toast.error("Please select an event");
       return;
     }
+    try {
+      const response = await createReservation(result.data);
+
+      if (response.success) {
+        toast.success(response.message);
+      } else {
+        toast.error(response.message);
+      }
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    }
+
     const formData = new FormData(e.currentTarget);
     const reservation = {
       name: formData.get("name"),
