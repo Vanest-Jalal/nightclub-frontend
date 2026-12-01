@@ -26,15 +26,17 @@ const FetchComments = async ({ eventId }) => {
   return (
     <section>
       <h2>{comments.length} Comments</h2>
-      {comments.length === 0 && <p>No commenents have been posted yet.</p>}
+      {comments.length === 0 && <p>No comments have been posted yet.</p>}
 
       {comments.map((comment) => (
         <article key={comment.id}>
-          <h3>{comment.name}</h3>
-          {new Date(comment.date).toLocaleDateString("en-GB", {
-            month: "long",
-            day: "numeric",
-          })}
+          <h3>
+            {comment.name} - </h3>
+            Posted {new Date(comment.date).toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          }).toLowerCase()}
           <p>{comment.content}</p>
         </article>
       ))}
