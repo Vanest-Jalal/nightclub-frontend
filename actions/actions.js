@@ -39,7 +39,7 @@ export const postComment = async (previousState, formData) => {
 
     return {
       success: true,
-      message: "Your comment has been sent",
+      message: "Your comment has been submitted!",
       fieldErrors: {},
     };
   } catch (error) {
