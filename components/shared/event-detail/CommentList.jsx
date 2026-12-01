@@ -25,12 +25,12 @@ const FetchComments = async ({ eventId }) => {
   }
 
   return (
-    <section className="px-6 pt-16" >
-      <h2 className="mb-7">{comments.length} COMMENTS</h2>
+    <section className="px-6 pt-16 lg:px-32" >
+      <h2 className="mb-7 lg:mb-14">{comments.length} COMMENTS</h2>
       {comments.length === 0 && <p>No comments have been posted yet.</p>}
 
       {comments.map((comment) => (
-        <article key={comment.id} className="mb-8">
+        <article key={comment.id} className="mb-8 lg:max-w-[1000px]">
           <h3 className="text-lg inline">
             {comment.name}</h3> - <span className="text-pink-500">
             Posted {new Date(comment.date).toLocaleDateString("en-GB", {
@@ -39,7 +39,7 @@ const FetchComments = async ({ eventId }) => {
             year: "numeric",
           }).toLowerCase()}
           </span>
-          <p className="mt-4">{comment.content}</p>
+          <p className="text-gray-400 mt-4">{comment.content}</p>
         </article>
       ))}
     </section>
