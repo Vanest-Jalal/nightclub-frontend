@@ -1,3 +1,4 @@
+import { useRouter } from "next/navigation";
 import { createReservation } from "@/app/booking/actions";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -19,6 +20,7 @@ const BookingForm = ({
   setSelectedEvent,
 }) => {
   const event = events.find((event) => event.id === Number(selectedEvent));
+  const router = useRouter();
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -51,6 +53,7 @@ const BookingForm = ({
 
       if (response.success) {
         toast.success(response.message);
+        router.refresh();
       } else {
         toast.error(response.message);
       }
@@ -78,25 +81,6 @@ const BookingForm = ({
         required
         className="border p-3 placeholder:text-white"
       />
-      <input
-        value={selectedTable ?? ""}
-        type="number"
-        name="table"
-        placeholder="Table Number"
-        required
-        readOnly
-        className="border p-3  placeholder:text-white"
-      />
-
-      <input
-        type="number"
-        name="guests"
-        placeholder="Number of Guests"
-        min="1"
-        required
-        className="border p-3  placeholder:text-white"
-      />
-
       <select
         id="eventDate"
         name="eventDate"
@@ -123,6 +107,25 @@ const BookingForm = ({
           </option>
         ))}
       </select>
+
+      <input
+        type="number"
+        name="guests"
+        placeholder="Number of Guests"
+        min="1"
+        required
+        className="border p-3  placeholder:text-white"
+      />
+
+      <input
+        value={selectedTable ?? ""}
+        type="number"
+        name="table"
+        placeholder="Table Number"
+        required
+        readOnly
+        className="border p-3 placeholder:text-white"
+      />
 
       <input
         type="tel"
