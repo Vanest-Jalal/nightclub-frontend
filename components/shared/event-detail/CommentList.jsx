@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { uppercase } from "zod";
 
 const CommentList = ({ eventId }) => {
   return (
@@ -31,7 +30,7 @@ const FetchComments = async ({ eventId }) => {
 
       {comments.map((comment) => (
         <article key={comment.id} className="mb-8 lg:max-w-[1000px]">
-          <h3 className="text-lg inline">
+          <h3 className="inline text-(length:--font-size-event-meta) font-medium">
             {comment.name}</h3> - <span className="text-pink-500">
             Posted {new Date(comment.date).toLocaleDateString("en-GB", {
             day: "2-digit",
