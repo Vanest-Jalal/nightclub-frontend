@@ -12,6 +12,8 @@ const BookingForm = ({
       name: formData.get("name"),
       email: formData.get("email"),
       guests: formData.get("guests"),
+      phone: formData.get("phone"),
+      table: formData.get("table"),
     };
   }
   return (
