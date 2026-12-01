@@ -5,6 +5,7 @@ import TableMap from "./TableMap";
 
 const BookingClient = ({ events }) => {
   const [selectedTable, setSelectedTable] = useState(null);
+  const [selectedEvent, setSelectedEvent] = useState("");
 
   return (
     <>
@@ -13,7 +14,12 @@ const BookingClient = ({ events }) => {
         selectedTable={selectedTable}
       />
 
-      <BookingForm selectedTable={selectedTable} events={events} />
+      <BookingForm
+        selectedTable={selectedTable}
+        events={events}
+        selectedEvent={selectedEvent}
+        setSelectedEvent={setSelectedEvent}
+      />
     </>
   );
 };
