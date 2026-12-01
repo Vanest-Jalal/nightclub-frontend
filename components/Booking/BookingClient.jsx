@@ -7,6 +7,11 @@ const BookingClient = ({ events, reservations }) => {
   const [selectedTable, setSelectedTable] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState("");
 
+  function handleEventChange(eventId) {
+    setSelectedEvent(eventId);
+    setSelectedTable(null);
+  }
+
   const bookedTables = reservations
     .filter((reservation) => reservation.eventId === Number(selectedEvent))
     .map((reservation) => Number(reservation.table));
@@ -23,7 +28,7 @@ const BookingClient = ({ events, reservations }) => {
         selectedTable={selectedTable}
         events={events}
         selectedEvent={selectedEvent}
-        setSelectedEvent={setSelectedEvent}
+        setSelectedEvent={handleEventChange}
       />
     </>
   );
