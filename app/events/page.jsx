@@ -5,7 +5,6 @@ import Pagination from "../../components/shared/events/Pagination";
 export default async function EventsPage({ searchParams }) {
     const params = await searchParams;
     const currentPage = Number(params.page) || 1;
-    let events;
     
    
     return (
