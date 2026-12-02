@@ -54,7 +54,6 @@ const BookingForm = ({
 
     const result = reservationSchema.safeParse(reservation);
 
-    console.log(result);
     if (!result.success) {
       toast.error(result.error.issues[0].message);
       return;

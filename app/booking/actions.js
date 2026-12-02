@@ -38,17 +38,14 @@ export async function createReservation(reservation) {
       },
     );
 
-    if (response.status === 409) {
-      return {
-        success: false,
-        message: "This table is already booked. Please choose another.",
-      };
-    }
-
     if (!response.ok) {
+      const errorData = await response.json();
+
       return {
         success: false,
-        message: "We couldn't complete your reservation. Please try again.",
+        message:
+          errorData.error?.details?.[0]?.message ||
+          "We couldn't complete your reservation. Please try again.",
       };
     }
 
