@@ -3,9 +3,15 @@ import { useState } from "react";
 import BookingForm from "./BookingForm";
 import TableMap from "./TableMap";
 
-const BookingClient = ({ events, reservations }) => {
+const BookingClient = ({ events, reservations, initialEventId }) => {
   const [selectedTable, setSelectedTable] = useState(null);
-  const [selectedEvent, setSelectedEvent] = useState("");
+  const [selectedEvent, setSelectedEvent] = useState(() => {
+    const validEvent = events.some(
+      (event) => String(event.id) === String(initialEventId),
+    );
+
+    return validEvent ? String(initialEventId) : "";
+  });
 
   function handleEventChange(eventId) {
     setSelectedEvent(eventId);
