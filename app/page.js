@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../components/shared/Header";
-import SectionHeading from "../components/shared/SectionHeading";
+import WelcomeSection from "../components/home/WelcomeSection";
 import FeaturedEvents from "../components/home/FeaturedEvents";
 import Gallery from "../components/home/Gallery";
 import MusicPlayer from "../components/home/MusicPlayer";
@@ -93,51 +93,15 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Forsidens komponenter */}
       <Header />
-
-      {/* Welcome */}
-      <section className="py-12 px-6 bg-[url(/assets/bg/pattern_small.jpg)]">
-        {/* Pink gradient */}
-        <SectionHeading title="Welcome In Nightclub" />
-
-        <div className="flex flex-col gap-6 mt-14">
-          <Image
-            src="/assets/content-img/thumb1.jpg"
-            alt="Set dining table with food and drinks"
-            width={370}
-            height={474}
-            className="w-full"
-          />
-          <Image
-            src="/assets/content-img/reastaurant_1.jpg"
-            alt="Waiter serving food"
-            width={360}
-            height={461}
-            className="w-full"
-          />
-          <Image
-            src="/assets/content-img/thumb2.jpg"
-            alt="People at a nightclub bar"
-            width={370}
-            height={474}
-            className="w-full"
-          />
-        </div>
-      </section>
-
-      {/* Featured Events */}
+      <WelcomeSection />
       <FeaturedEvents featuredEvents={featuredEvents} />
-
-      {/* Galleri */}
       <Gallery gallery={gallery} />
-
-      {/* Musikafspiller */}
       <MusicPlayer />
-
       <LatestVideo />
-
       <Testimonials testimonials={testimonials} />
-
       <Newsletter />
     </main>
   );
