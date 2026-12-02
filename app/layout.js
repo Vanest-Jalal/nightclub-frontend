@@ -2,6 +2,7 @@ import { Ubuntu } from "next/font/google";
 import "./styles/globals.css";
 import Header from "../components/shared/Header";
 import Footer from "../components/shared/Footer";
+import { Toaster } from "sonner";
 
 const ubuntu = Ubuntu({
   weight: ["400", "500"],
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <Toaster position="top-right" richColors />
       </body>
     </html>
   );
