@@ -41,7 +41,7 @@ const FetchEvents = async ({ currentPage }) => {
           <div className="px-6 pt-9 lg:w-1/2 lg:pl-9 lg:pr-40 lg:group-even:pl-40 lg:group-even:pr-9">
             <h2 className="uppercase">{event.title}</h2>
 
-            <h3 className="uppercase my-2">
+            <p className="uppercase my-2 font-(--font-weight-medium)">
               <span className="text-pink-500">
                 {new Date(event.date).toLocaleDateString("en-US", {
                   month: "long",
@@ -55,7 +55,7 @@ const FetchEvents = async ({ currentPage }) => {
                 {" | "}
               </span>
               {event.location}
-            </h3>
+            </p>
 
             <p className="text-gray-400 mb-8">{event.description}</p>
 
