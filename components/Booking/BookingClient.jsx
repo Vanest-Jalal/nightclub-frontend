@@ -29,6 +29,7 @@ const BookingClient = ({ events, reservations }) => {
         events={events}
         selectedEvent={selectedEvent}
         setSelectedEvent={handleEventChange}
+        setSelectedTable={setSelectedTable}
       />
     </>
   );

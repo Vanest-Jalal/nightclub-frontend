@@ -15,6 +15,7 @@ const reservationSchema = z.object({
 
 const BookingForm = ({
   selectedTable,
+  setSelectedTable,
   events,
   selectedEvent,
   setSelectedEvent,
@@ -44,7 +45,7 @@ const BookingForm = ({
 
     console.log(result);
     if (!result.success) {
-      toast.error("Please check your booking details");
+      toast.error(result.error.issues[0].message);
       return;
     }
 
@@ -53,6 +54,7 @@ const BookingForm = ({
 
       if (response.success) {
         toast.success(response.message);
+        setSelectedTable(null);
         router.refresh();
       } else {
         toast.error(response.message);
