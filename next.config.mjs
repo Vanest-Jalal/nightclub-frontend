@@ -2,11 +2,9 @@
 const nextConfig = {
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "api-nightclub-sz9j.onrender.com",
-        pathname: "/file-bucket/**",
-      },
+      new URL(
+        "https://api-nightclub-sz9j.onrender.com/file-bucket/**",
+      ),
     ],
   },
 };
