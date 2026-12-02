@@ -2,7 +2,7 @@
 import { useActionState, useState, useEffect} from "react";
 import { postComment } from "@/actions/actions";
 import { initialComment } from "@/schemas/commentSchema";
-import AnimatedButton from "../events/AnimatedButton";
+import AnimatedButton from "../AnimatedButton";
 
 
 const CommentForm = ({eventId}) => {
