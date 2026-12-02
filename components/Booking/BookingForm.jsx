@@ -1,3 +1,5 @@
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { createReservation } from "@/app/booking/actions";
 import { z } from "zod";
@@ -22,23 +24,32 @@ const BookingForm = ({
 }) => {
   const event = events.find((event) => event.id === Number(selectedEvent));
   const router = useRouter();
-  async function handleSubmit(e) {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit: handleFormSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(
+      reservationSchema.pick({
+        name: true,
+        email: true,
+        guests: true,
+        phone: true,
+      }),
+    ),
+  });
 
+  async function handleSubmit(data) {
     if (!event) {
       toast.error("Please select an event");
       return;
     }
 
-    const formData = new FormData(e.currentTarget);
     const reservation = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      guests: formData.get("guests"),
-      phone: formData.get("phone"),
-      table: formData.get("table"),
-      date: event?.date,
-      eventId: event?.id,
+      ...data,
+      table: selectedTable,
+      date: event.date,
+      eventId: event.id,
     };
 
     const result = reservationSchema.safeParse(reservation);
@@ -65,24 +76,38 @@ const BookingForm = ({
   }
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={handleFormSubmit(handleSubmit)}
+      noValidate
       className="grid grid-cols-1 md:grid-cols-2 gap-5 px-3"
     >
-      <input
-        type="text"
-        name="name"
-        placeholder="Your Name"
-        required
-        className=" border p-3  placeholder:text-white"
-      />
+      <div className="flex flex-col gap-1">
+        <input
+          type="text"
+          {...register("name")}
+          placeholder="Your Name"
+          required
+          className=" border p-3  placeholder:text-white"
+        />
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Your Email"
-        required
-        className="border p-3 placeholder:text-white"
-      />
+        {errors.name && (
+          <p className="text-red-500 text-sm">{errors.name.message}</p>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <input
+          type="email"
+          {...register("email")}
+          placeholder="Your Email"
+          required
+          className="border p-3 placeholder:text-white"
+        />
+
+        {errors.email && (
+          <p className="text-red-500 text-sm">{errors.email.message}</p>
+        )}
+      </div>
+
       <select
         id="eventDate"
         name="eventDate"
@@ -110,14 +135,20 @@ const BookingForm = ({
         ))}
       </select>
 
-      <input
-        type="number"
-        name="guests"
-        placeholder="Number of Guests"
-        min="1"
-        required
-        className="border p-3  placeholder:text-white"
-      />
+      <div className="flex flex-col gap-1">
+        <input
+          type="number"
+          {...register("guests")}
+          placeholder="Number of Guests"
+          min="1"
+          required
+          className="border p-3  placeholder:text-white"
+        />
+
+        {errors.guests && (
+          <p className="text-red-500 text-sm">{errors.guests.message}</p>
+        )}
+      </div>
 
       <input
         value={selectedTable ?? ""}
@@ -129,13 +160,19 @@ const BookingForm = ({
         className="border p-3 placeholder:text-white"
       />
 
-      <input
-        type="tel"
-        name="phone"
-        placeholder="Your Contact Number"
-        required
-        className="border p-3  placeholder:text-white"
-      />
+      <div className="flex flex-col gap-1">
+        <input
+          type="tel"
+          {...register("phone")}
+          placeholder="Your Contact Number"
+          required
+          className="border p-3  placeholder:text-white"
+        />
+
+        {errors.phone && (
+          <p className="text-red-500 text-sm">{errors.phone.message}</p>
+        )}
+      </div>
 
       <textarea
         type="text"
@@ -146,9 +183,10 @@ const BookingForm = ({
 
       <button
         type="submit"
-        className="justify-self-end border-y my-2 md:col-span-2"
+        disabled={isSubmitting}
+        className="justify-self-end border-y my-2 md:col-span-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        RESERVE
+        {isSubmitting ? "RESERVING..." : "RESERVE"}
       </button>
     </form>
   );
