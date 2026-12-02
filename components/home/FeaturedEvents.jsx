@@ -18,11 +18,26 @@ export default function FeaturedEvents({ featuredEvents }) {
       {/* Overskrift + pink gradient */}
       <SectionHeading title="Featured Events" />
 
-      {/* Eventkort */}
-      <FeaturedEventCard
-        event={featuredEvents[activeIndex]}
-      />
+      {/* Eventkort til mobil */}
+      <div className="lg:hidden">
+        <FeaturedEventCard
+          event={featuredEvents[activeIndex]}
+        />
+      </div>
 
+      {/* Eventkort til desktop */}
+      <div className="hidden lg:flex gap-6 max-w-6xl mx-auto">
+        <FeaturedEventCard
+          event={featuredEvents[activeIndex]}
+        />
+        <FeaturedEventCard
+          event={
+            featuredEvents[
+              (activeIndex + 1) % featuredEvents.length
+            ]
+          }
+        />
+      </div>
       {/* Sliderindikatorer */}
       <SliderIndicators
         items={featuredEvents}
