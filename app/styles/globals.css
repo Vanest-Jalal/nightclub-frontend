@@ -12,6 +12,11 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-pink-500);
+  outline-offset: 4px;
+}
+
 @theme inline {
   --color-background: var(--color-black);
   --color-primary: var(--color-pink-500);
