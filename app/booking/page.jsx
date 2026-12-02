@@ -1,3 +1,4 @@
+import PageHero from "@/components/shared/PageHero";
 import Image from "next/image";
 import BookingClient from "@/components/Booking/BookingClient";
 
@@ -23,7 +24,7 @@ export default async function BookingPage({ searchParams }) {
 
   return (
     <main>
-      <h1 className="my-3 ml-5">BOOK TABLE</h1>
+      <PageHero pageTitle="BOOK TABLE" />
       <BookingClient
         events={events}
         reservations={reservations}

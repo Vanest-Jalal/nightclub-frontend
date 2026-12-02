@@ -23,21 +23,23 @@ const BookingClient = ({ events, reservations, initialEventId }) => {
     .map((reservation) => Number(reservation.table));
 
   return (
-    <>
+    <div className="px-4 md:px-8 pb-12">
       <TableMap
         setSelectedTable={setSelectedTable}
         selectedTable={selectedTable}
         bookedTables={bookedTables}
       />
-
-      <BookingForm
-        selectedTable={selectedTable}
-        events={events}
-        selectedEvent={selectedEvent}
-        setSelectedEvent={handleEventChange}
-        setSelectedTable={setSelectedTable}
-      />
-    </>
+      <div className="mt-8 mb-8">
+        <h2 className="text-2xl font-bold mb-4 px-3">BOOK A TABLE</h2>
+        <BookingForm
+          selectedTable={selectedTable}
+          events={events}
+          selectedEvent={selectedEvent}
+          setSelectedEvent={handleEventChange}
+          setSelectedTable={setSelectedTable}
+        />
+      </div>
+    </div>
   );
 };
 
