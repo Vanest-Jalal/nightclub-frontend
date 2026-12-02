@@ -36,7 +36,7 @@ const FetchEvents = async ({ currentPage }) => {
             alt={event.asset.alt}
             width={event.asset.width}
             height={event.asset.height}
-            className=" object-cover lg:w-1/2"
+            className="w-full aspect-video object-cover lg:w-1/2 object-top"
           />
           <div className="px-6 pt-9 lg:w-1/2 lg:pl-9 lg:pr-40 lg:group-even:pl-40 lg:group-even:pr-9">
             <h2 className="uppercase">{event.title}</h2>
