@@ -11,8 +11,14 @@ export default function ArtistGallery({
   nextGalleryTrack,
   selectGalleryTrack,
 }) {
+  const visibleTracks = [];
+  for (let i = 0; i < 5; i++) {
+    const trackIndex = (galleryIndex + i) % tracks.length;
+    visibleTracks.push(trackIndex);
+  }
+
   return (
-    <div>
+    <div className="relative lg:max-w-5xl lg:mx-auto">
       {/* Kunstnergalleri på mobil */}
       <div className="relative lg:hidden">
         <div className="relative">
@@ -48,36 +54,40 @@ export default function ArtistGallery({
 
       {/* Kunstnergalleri på desktop */}
       <div className="hidden lg:flex lg:gap-6 lg:max-w-4xl lg:mx-auto">
-        {tracks.map((track, index) => (
-          <button
-            type="button"
-            className="flex-1 relative"
-            key={track.id}
-            onClick={() => selectGalleryTrack(index)}
-          >
-            <Image
-              src={track.image}
-              alt={track.alt}
-              width={track.width}
-              height={track.height}
-            />
-
-            {/* Vis kun play-ikonet på det aktive musiknummer */}
-            {index === activeIndex && (
+        {visibleTracks.map((trackIndex) => {
+          const track = tracks[trackIndex];
+          return (
+            <button
+              type="button"
+              className="flex-1 relative"
+              key={track.id}
+              onClick={() => selectGalleryTrack(trackIndex)}
+            >
               <Image
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-                src="/assets/icon/Play_btn.svg"
-                alt=""
-                width={48}
-                height={48}
+                src={track.image}
+                alt={track.alt}
+                width={track.width}
+                height={track.height}
               />
-            )}
-          </button>
-        ))}
+
+              {/* Vis kun play-ikonet på det aktive musiknummer */}
+              {trackIndex === activeIndex && (
+                <Image
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                  src="/assets/icon/Play_btn.svg"
+                  alt=""
+                  width={48}
+                  height={48}
+                />
+              )}
+            </button>
+          );
+        })}
       </div>
       <SliderNavigation
         onPrevious={previousGalleryTrack}
         onNext={nextGalleryTrack}
+        sideArrows={true}
       />
     </div>
   );
