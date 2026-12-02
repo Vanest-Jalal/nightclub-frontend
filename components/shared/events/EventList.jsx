@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import AnimatedButton from "./AnimatedButton";
+import AnimatedButton from "../AnimatedButton";
 
 const EventList = ({ currentPage }) => {
   return (
@@ -43,7 +43,7 @@ const FetchEvents = async ({ currentPage }) => {
 
             <h3 className="uppercase my-2">
               <span className="text-pink-500">
-                {new Date(event.date).toLocaleDateString("en-GB", {
+                {new Date(event.date).toLocaleDateString("en-US", {
                   month: "long",
                   day: "numeric",
                 })}
