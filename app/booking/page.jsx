@@ -1,7 +1,8 @@
 import Image from "next/image";
 import BookingClient from "@/components/Booking/BookingClient";
 
-export default async function BookingPage() {
+export default async function BookingPage({ searchParams }) {
+  const { eventId } = await searchParams;
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
     cache: "no-store",
   });
@@ -23,7 +24,11 @@ export default async function BookingPage() {
   return (
     <main>
       <h1 className="my-3 ml-5">BOOK TABLE</h1>
-      <BookingClient events={events} reservations={reservations} />
+      <BookingClient
+        events={events}
+        reservations={reservations}
+        initialEventId={eventId}
+      />
     </main>
   );
 }
