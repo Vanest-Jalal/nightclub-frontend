@@ -36,6 +36,26 @@ const tracks = [
     width: 233,
     height: 217,
   },
+
+  {
+    id: 4,
+    title: "Black Box Funky",
+    src: "/assets/media/black-box-funky.mp3",
+    image: "/assets/content-img/track1.jpg",
+    alt: "Girl listening to music",
+    width: 233,
+    height: 217,
+  },
+
+  {
+    id: 5,
+    title: "Euphoria",
+    src: "/assets/media/euphoria.mp3",
+    image: "/assets/content-img/track2.jpg",
+    alt: "Guitar",
+    width: 233,
+    height: 217,
+  },
 ];
 
 /* Musikafspiller */
@@ -141,12 +161,12 @@ export default function MusicPlayer() {
     );
   }
 
-  function selectGalleryTrack() {
-    if (galleryIndex === activeIndex) {
+  function selectGalleryTrack(index) {
+    if (index === activeIndex) {
       playMusic();
     } else {
       shouldPlay.current = true;
-      setActiveIndex(galleryIndex);
+      setActiveIndex(index);
     }
   }
 
@@ -154,108 +174,116 @@ export default function MusicPlayer() {
     <section className="py-12 px-6">
       {/* Overskrift + pink gradient */}
       <SectionHeading title="Night Club Track" />
-      {/* Musiknummer */}
-      <h3 className="uppercase text-center text-(length:--font-size-event-meta) mb-8">
-        {activeTrack.title}
-      </h3>
+      <div className="lg:flex lg:max-w-4xl lg:mx-auto lg:gap-6 lg:items-center">
+        {/* Kunstnerbillede */}
+        <Image
+          className="hidden lg:block"
+          src={activeTrack.image}
+          alt={activeTrack.alt}
+          width={activeTrack.width}
+          height={activeTrack.height}
+        />
+        <div className="lg:flex-1">
+          {/* Musiknummer */}
+          <h3 className="uppercase text-center text-(length:--font-size-event-meta) mb-8 lg:text-left">
+            {activeTrack.title}
+          </h3>
 
-      {/* Lydafspiller */}
-      <audio
-        ref={audioRef}
-        src={activeTrack.src}
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        onLoadedMetadata={() =>
-          setDuration(audioRef.current.duration)
-        }
-        onTimeUpdate={() =>
-          setCurrentTime(audioRef.current.currentTime)
-        }
-      />
-      {/* Tidslinje */}
-      <input
-        aria-label="Playback position"
-        className="w-full accent-(--color-pink-500)"
-        type="range"
-        min={0}
-        max={duration}
-        value={currentTime}
-        onChange={handleSeek}
-      />
-
-      {/* Tidsvisning */}
-      <p className="text-center mt-4">
-        {formatTime(currentTime)} / {formatTime(duration)}
-      </p>
-
-      {/* Afspilningsknapper */}
-      <div className="flex items-center justify-center gap-6 mt-8">
-        <button
-          type="button"
-          aria-label="Previous track"
-          onClick={previousTrack}
-        >
-          <Image
-            src="/assets/icon/skip-back.svg"
-            alt=""
-            width={32}
-            height={32}
-          />
-        </button>
-        <button
-          type="button"
-          aria-label={
-            isPlaying ? "Pause music" : "Play music"
-          }
-          onClick={handleClick}
-        >
-          <Image
-            src={
-              isPlaying
-                ? "/assets/icon/circle-pause.svg"
-                : "/assets/icon/circle-play.svg"
+          {/* Lydafspiller */}
+          <audio
+            ref={audioRef}
+            src={activeTrack.src}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onLoadedMetadata={() =>
+              setDuration(audioRef.current.duration)
             }
-            alt=""
-            width="48"
-            height="48"
+            onTimeUpdate={() =>
+              setCurrentTime(audioRef.current.currentTime)
+            }
           />
-        </button>
-        <button
-          type="button"
-          aria-label="Next track"
-          onClick={nextTrack}
-        >
-          <Image
-            src="/assets/icon/skip-forward.svg"
-            alt=""
-            width={32}
-            height={32}
+          {/* Tidslinje */}
+          <input
+            aria-label="Playback position"
+            className="w-full accent-(--color-pink-500)"
+            type="range"
+            min={0}
+            max={duration}
+            value={currentTime}
+            onChange={handleSeek}
           />
-        </button>
+          <div className="lg:flex lg:justify-between lg:items-center">
+            {/* Tidsvisning */}
+            <p className="text-center mt-4">
+              {formatTime(currentTime)} /{" "}
+              {formatTime(duration)}
+            </p>
+
+            {/* Afspilningsknapper */}
+            <div className="flex items-center justify-center gap-6 mt-8">
+              <button
+                type="button"
+                aria-label="Previous track"
+                onClick={previousTrack}
+              >
+                <Image
+                  src="/assets/icon/skip-back.svg"
+                  alt=""
+                  width={32}
+                  height={32}
+                />
+              </button>
+              <button
+                type="button"
+                aria-label={
+                  isPlaying ? "Pause music" : "Play music"
+                }
+                onClick={handleClick}
+              >
+                <Image
+                  src={
+                    isPlaying
+                      ? "/assets/icon/circle-pause.svg"
+                      : "/assets/icon/circle-play.svg"
+                  }
+                  alt=""
+                  width="48"
+                  height="48"
+                />
+              </button>
+              <button
+                type="button"
+                aria-label="Next track"
+                onClick={nextTrack}
+              >
+                <Image
+                  src="/assets/icon/skip-forward.svg"
+                  alt=""
+                  width={32}
+                  height={32}
+                />
+              </button>
+            </div>
+
+            {/* Lydstyrke */}
+            <input
+              className="accent-(--color-pink-500) mt-8 mb-10 w-full lg:w-28"
+              type="range"
+              aria-label="Volume"
+              min={0}
+              max={1}
+              step={0.01}
+              value={volume}
+              onChange={handleVolume}
+            />
+          </div>
+        </div>
       </div>
-
-      {/* Lydstyrke */}
-      <input
-        className="accent-(--color-pink-500) mt-8 mb-10 w-full"
-        type="range"
-        aria-label="Volume"
-        min={0}
-        max={1}
-        step={0.01}
-        value={volume}
-        onChange={handleVolume}
-      />
-
-      {/* Kunstnerbillede
-      <Image
-        src={activeTrack.image}
-        alt={activeTrack.alt}
-        width={activeTrack.width}
-        height={activeTrack.height}
-      /> */}
-
       <ArtistGallery
         galleryTrack={galleryTrack}
+        tracks={tracks}
+        galleryIndex={galleryIndex}
+        activeIndex={activeIndex}
         previousGalleryTrack={previousGalleryTrack}
         nextGalleryTrack={nextGalleryTrack}
         selectGalleryTrack={selectGalleryTrack}

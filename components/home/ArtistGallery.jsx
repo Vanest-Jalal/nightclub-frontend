@@ -4,13 +4,17 @@ import SliderNavigation from "../shared/SliderNavigation";
 /* Kunstnergalleri */
 export default function ArtistGallery({
   galleryTrack,
+  tracks,
+  galleryIndex,
+  activeIndex,
   previousGalleryTrack,
   nextGalleryTrack,
   selectGalleryTrack,
 }) {
   return (
     <div>
-      <div className="relative">
+      {/* Kunstnergalleri på mobil */}
+      <div className="relative lg:hidden">
         <div className="relative">
           <Image
             className="w-full aspect-video object-cover"
@@ -23,7 +27,7 @@ export default function ArtistGallery({
             type="button"
             aria-label="Play selected track"
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-            onClick={selectGalleryTrack}
+            onClick={() => selectGalleryTrack(galleryIndex)}
           >
             <Image
               src="/assets/icon/Play_btn.svg"
@@ -42,6 +46,35 @@ export default function ArtistGallery({
         <div className="absolute bottom-0 right-0 w-14 h-14 bg-(--color-pink-500) [clip-path:polygon(100%_0,100%_100%,0_100%)]"></div>
       </div>
 
+      {/* Kunstnergalleri på desktop */}
+      <div className="hidden lg:flex lg:gap-6 lg:max-w-4xl lg:mx-auto">
+        {tracks.map((track, index) => (
+          <button
+            type="button"
+            className="flex-1 relative"
+            key={track.id}
+            onClick={() => selectGalleryTrack(index)}
+          >
+            <Image
+              src={track.image}
+              alt={track.alt}
+              width={track.width}
+              height={track.height}
+            />
+
+            {/* Vis kun play-ikonet på det aktive musiknummer */}
+            {index === activeIndex && (
+              <Image
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                src="/assets/icon/Play_btn.svg"
+                alt=""
+                width={48}
+                height={48}
+              />
+            )}
+          </button>
+        ))}
+      </div>
       <SliderNavigation
         onPrevious={previousGalleryTrack}
         onNext={nextGalleryTrack}
