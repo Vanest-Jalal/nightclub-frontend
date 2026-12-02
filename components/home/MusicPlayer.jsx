@@ -56,6 +56,16 @@ const tracks = [
     width: 233,
     height: 217,
   },
+
+  {
+    id: 6,
+    title: "Euphoria",
+    src: "/assets/media/euphoria.mp3",
+    image: "/assets/content-img/track2.jpg",
+    alt: "Guitar",
+    width: 233,
+    height: 217,
+  },
 ];
 
 /* Musikafspiller */
