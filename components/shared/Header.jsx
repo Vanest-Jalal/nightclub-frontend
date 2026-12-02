@@ -52,9 +52,7 @@ const Header = () => {
                 >
                   Home
                 </span>
-                <span className="block text-(--color-pink-500)">
-                  Home
-                </span>
+                <span className="block text-(--color-pink-500)">Home</span>
               </span>
             </span>
             <span
@@ -78,9 +76,7 @@ const Header = () => {
                 >
                   Events
                 </span>
-                <span className="block text-(--color-pink-500)">
-                  Events
-                </span>
+                <span className="block text-(--color-pink-500)">Events</span>
               </span>
             </span>
             <span
@@ -88,7 +84,7 @@ const Header = () => {
             ></span>
           </a>
           <a
-            href="/book-table"
+            href="/booking"
             className={`group ${
               pathname === "/book-table"
                 ? "text-(--color-pink-500)"
