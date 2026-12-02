@@ -14,6 +14,7 @@ export default function SliderNavigation({
         : ""
     }`}
     >
+      {/* Venstre pil*/}
       <button
         type="button"
         aria-label="Previous slide"
@@ -27,6 +28,8 @@ export default function SliderNavigation({
           height={24}
         />
       </button>
+
+      {/* Højre pil*/}
       <button
         type="button"
         aria-label="Next slide"
