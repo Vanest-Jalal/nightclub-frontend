@@ -1,3 +1,4 @@
+import Loading from "@/components/shared/Loading";
 import Link from "next/link";
 import { GoArrowLeft } from "react-icons/go";
 import PageHero from "@/components/shared/PageHero";
@@ -8,7 +9,7 @@ import { Suspense } from "react";
 
 const EventDetailPage = ({ params }) => {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+     <Suspense fallback={<Loading />}>
       <FetchEvent params={params} />
     </Suspense>
   );
