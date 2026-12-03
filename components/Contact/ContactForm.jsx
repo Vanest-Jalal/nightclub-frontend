@@ -31,7 +31,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="mx-auto flex w-full max-w-[704px] flex-col gap-4 px-6 py-10 md:gap-6 md:py-16"
+      className="mx-auto flex w-full max-w-176 flex-col gap-4 px-6 py-10 md:gap-6 md:py-16"
     >
       <input
         {...register("name")}
