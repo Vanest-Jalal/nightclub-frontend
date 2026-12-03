@@ -183,7 +183,7 @@ const BookingForm = ({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="justify-self-end border-y my-2 md:col-span-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="ml-auto w-32 border-y border-white py-3 text-white disabled:opacity-50"
       >
         {isSubmitting ? "RESERVING..." : "RESERVE"}
       </button>
