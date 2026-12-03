@@ -3,26 +3,27 @@ import Link from "next/link";
 import AnimatedButton from "./AnimatedButton";
 
 const EventList = ({ currentPage }) => {
-    return (
-        <Suspense fallback={<div>Loading events...</div>}>
-            <FetchEvents currentPage={currentPage} />
-            </Suspense>
-    );
+  return (
+    <Suspense fallback={<div>Loading events...</div>}>
+      <FetchEvents currentPage={currentPage} />
+    </Suspense>
+  );
 };
 
-const FetchEvents = async ({ currentPage}) => {
-    let events;
+const FetchEvents = async ({ currentPage }) => {
+  let events;
 
-try {
-    const response = await fetch (`${process.env.NEXT_PUBLIC_API_URL}/events?_page=${currentPage}&_limit=3`);
-    if(!response.ok){
-        throw new Error("Could not get events")
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/events?_page=${currentPage}&_limit=3`,
+    );
+    if (!response.ok) {
+      throw new Error("Could not get events");
     }
     events = await response.json();
-    } catch (error) {
-
-        return <p>Could not get events</p>
-    }
+  } catch (error) {
+    return <p>Could not get events</p>;
+  }
 
   const eventImages = [
     "/assets/content-img/blog_full1.jpg",
@@ -72,14 +73,17 @@ try {
 
               <p className="text-gray-400 mb-8">{event.description}</p>
 
-              <AnimatedButton>
-                <Link
-                  href={`/events/${event.slug}`}
-                  className="flex h-[61px] mb-31 items-center justify-center transition-colors duration-300 hover:!text-pink-500"
-                >
-                  READ MORE
-                </Link>
-              </AnimatedButton>
+              <div className="w-45 mx-auto lg:mr-0">
+                {" "}
+                <AnimatedButton>
+                  <Link
+                    href={`/events/${event.slug}`}
+                    className="flex h-[61px] mb-31 items-center justify-center transition-colors duration-300 hover:!text-pink-500"
+                  >
+                    READ MORE
+                  </Link>
+                </AnimatedButton>
+              </div>
             </div>
           </article>
         );
