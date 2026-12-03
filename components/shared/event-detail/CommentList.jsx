@@ -1,11 +1,5 @@
-import { Suspense } from "react";
-
 const CommentList = ({ eventId }) => {
-  return (
-    <Suspense fallback={<div>Loading comments...</div>}>
-      <FetchComments eventId={eventId} />
-    </Suspense>
-  );
+  return <FetchComments eventId={eventId} />;
 };
 
 const FetchComments = async ({ eventId }) => {
@@ -24,25 +18,30 @@ const FetchComments = async ({ eventId }) => {
   }
 
   return (
-    <section className="px-6 pt-12 lg:px-32" >
+    <section className="px-6 pt-12 lg:px-[12.5%]">
       <h2 className="mb-7 lg:mb-14">{comments.length} COMMENTS</h2>
       {comments.length === 0 && <p>No comments have been posted yet.</p>}
 
       {comments.map((comment) => (
         <article key={comment.id} className="mb-8 lg:max-w-[1000px]">
-          <h3 className="inline text-(length:--font-size-event-meta) font-medium">
-            {comment.name}</h3> - <span className="text-pink-500">
-            Posted {new Date(comment.date).toLocaleDateString("en-GB", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          }).toLowerCase()}
+          <h3 className="inline text-(length:--font-size-event-meta) font-(--font-weight-medium)">
+            {comment.name}
+          </h3>{" "}
+          -{" "}
+          <span className="text-pink-500 font-(--font-weight-medium)">
+            Posted{" "}
+            {new Date(comment.date)
+              .toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })
+              .toLowerCase()}
           </span>
           <p className="text-gray-400 mt-4">{comment.content}</p>
         </article>
       ))}
     </section>
-    
   );
 };
 

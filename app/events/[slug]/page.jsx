@@ -4,14 +4,9 @@ import PageHero from "@/components/shared/PageHero";
 import EventDetail from "@/components/shared/event-detail/EventDetail";
 import CommentList from "@/components/shared/event-detail/CommentList";
 import CommentForm from "@/components/shared/event-detail/CommentForm";
-import { Suspense } from "react";
 
-const EventDetailPage = ({ params }) => {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <FetchEvent params={params} />
-    </Suspense>
-  );
+const EventDetailPage = async ({ params }) => {
+  return <FetchEvent params={params} />;
 };
 
 async function FetchEvent({ params }) {
@@ -24,7 +19,7 @@ async function FetchEvent({ params }) {
   const event = await response.json();
   return (
     <main>
-      <PageHero pageTitle={event.title} />
+      <PageHero pageTitle="EVENT DETAIL" />
 
       <div className="h-12 bg-[url('/assets/bg/pattern_small.jpg')] flex items-center lg:h-26">
         <Link
