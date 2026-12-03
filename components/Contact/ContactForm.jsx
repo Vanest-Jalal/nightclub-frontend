@@ -3,19 +3,33 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema } from "@/schemas/contactSchema";
+import { createContactMessage } from "@/app/contact/actions";
+import { toast } from "sonner";
 
 export default function ContactForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    reset,
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(contactSchema),
   });
 
+  async function onSubmit(data) {
+    const result = await createContactMessage(data);
+
+    if (result.success) {
+      toast.success(result.message);
+      reset();
+    } else {
+      toast.error(result.message);
+    }
+  }
+
   return (
     <form
-      onSubmit={handleSubmit((data) => console.log(data))}
+      onSubmit={handleSubmit(onSubmit)}
       className="mx-auto flex w-full max-w-[704px] flex-col gap-4 px-6 py-10 md:gap-6 md:py-16"
     >
       <input
@@ -23,7 +37,7 @@ export default function ContactForm() {
         type="text"
         placeholder="Your Name"
         aria-label="Your Name"
-        className="w-full border border-white/50 bg-transparent px-3 py-3 text-white placeholder:text-white/70"
+        className="w-full border border-white bg-transparent px-3 py-3 text-white placeholder:text-white"
       />
       {errors.name && (
         <p className="text-sm text-pink-500">{errors.name.message}</p>
@@ -34,7 +48,7 @@ export default function ContactForm() {
         type="email"
         placeholder="Your Email"
         aria-label="Your Email"
-        className="w-full border border-white/50 bg-transparent px-3 py-3 text-white placeholder:text-white/70"
+        className="w-full border border-white bg-transparent px-3 py-3 text-white placeholder:text-white"
       />
       {errors.email && (
         <p className="text-sm text-pink-500">{errors.email.message}</p>
@@ -45,7 +59,7 @@ export default function ContactForm() {
         placeholder="Your Comment"
         aria-label="Your Comment"
         rows={8}
-        className="w-full border border-white bg-transparent p-3 text-white"
+        className="w-full border border-white bg-transparent p-3 text-white placeholder:text-white"
       />
       {errors.content && (
         <p className="text-sm text-pink-500">{errors.content.message}</p>
@@ -53,9 +67,10 @@ export default function ContactForm() {
 
       <button
         type="submit"
+        disabled={isSubmitting}
         className="ml-auto w-32 border-y border-white py-3 text-white"
       >
-        SEND
+        {isSubmitting ? "SENDING..." : "SEND"}
       </button>
     </form>
   );
