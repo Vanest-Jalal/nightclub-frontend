@@ -14,32 +14,32 @@ const EventDetailPage = ({ params }) => {
   );
 };
 
- async function FetchEvent ({ params }) {
- const { slug } = await params;
- let event;
+async function FetchEvent({ params }) {
+  const { slug } = await params;
+  let event;
 
- try {
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/events/${slug}`,
+    );
 
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/events/${slug}`,
-  );
+    if (!response.ok) {
+      throw new Error("Could not get event");
+    }
 
- if (!response.ok) {
-    throw new Error("Could not get event")
- }
+    event = await response.json();
+  } catch (error) {
+    return <p>Could not load the event</p>;
+  }
 
- event = await response.json();
- } catch (error) {
-  return <p>Could not load the event</p>;
- }
-
-   return (<main className="w-full bg-[url('/assets/bg/pattern_bg.jpg')]">
+  return (
+    <main className="bg-[url('/assets/bg/pattern_bg.jpg')]">
       <PageHero pageTitle="Event Detail" />
 
-      <div className="h-12 flex items-center lg:h-26 ">
+      <div className="h-12 flex items-center lg:h-20 lg:px-[12.5%]">
         <Link
           href="/events"
-          className="ml-6 text-sm flex items-center gap-1 hover:text-pink-500! transition-colors duration-300"
+          className="ml-6 text-sm flex items-center gap-1 hover:text-pink-500! transition-colors duration-300 lg:ml-0"
         >
           <GoArrowLeft size={16} />
           BACK TO EVENTS
@@ -48,9 +48,9 @@ const EventDetailPage = ({ params }) => {
 
       <EventDetail event={event} />
       <CommentList eventId={event.id} />
-      <CommentForm  eventId={event.id}/>
+      <CommentForm eventId={event.id} />
     </main>
-   );
+  );
 }
 
 export default EventDetailPage;
