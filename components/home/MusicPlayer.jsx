@@ -83,6 +83,7 @@ export default function MusicPlayer() {
   const audioRef = useRef(null);
   const shouldPlay = useRef(false);
 
+  /* Afspilning ved nummerskift */
   useEffect(() => {
     if (shouldPlay.current) {
       playMusic();
@@ -231,6 +232,7 @@ export default function MusicPlayer() {
 
             {/* Afspilningsknapper */}
             <div className="flex items-center justify-center gap-6 mt-8">
+              {/* Forrige nummer */}
               <button
                 type="button"
                 aria-label="Previous track"
@@ -243,6 +245,8 @@ export default function MusicPlayer() {
                   height={32}
                 />
               </button>
+
+              {/* Play / Pause */}
               <button
                 type="button"
                 aria-label={
@@ -261,6 +265,8 @@ export default function MusicPlayer() {
                   height="48"
                 />
               </button>
+
+              {/* Næste nummer */}
               <button
                 type="button"
                 aria-label="Next track"
@@ -275,20 +281,31 @@ export default function MusicPlayer() {
               </button>
             </div>
 
-            {/* Lydstyrke */}
-            <input
-              className="accent-(--color-pink-500) mt-8 mb-10 w-full lg:w-28"
-              type="range"
-              aria-label="Volume"
-              min={0}
-              max={1}
-              step={0.01}
-              value={volume}
-              onChange={handleVolume}
-            />
+            <div className="flex items-center gap-3">
+              {/* Lydstyrkeikon */}
+              <Image
+                src="/assets/icon/volume-2.svg"
+                alt=""
+                width={24}
+                height={24}
+              />
+
+              {/* Lydstyrke */}
+              <input
+                className="accent-(--color-pink-500) mt-8 mb-10 w-full lg:w-28"
+                type="range"
+                aria-label="Volume"
+                min={0}
+                max={1}
+                step={0.01}
+                value={volume}
+                onChange={handleVolume}
+              />
+            </div>
           </div>
         </div>
       </div>
+
       <ArtistGallery
         galleryTrack={galleryTrack}
         tracks={tracks}
