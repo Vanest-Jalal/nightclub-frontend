@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema } from "@/schemas/contactSchema";
 import { createContactMessage } from "@/app/contact/actions";
+import AnimatedButton from "@/components/shared/events/AnimatedButton";
 import { toast } from "sonner";
 
 export default function ContactForm() {
@@ -65,13 +66,17 @@ export default function ContactForm() {
         <p className="text-sm text-pink-500">{errors.content.message}</p>
       )}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="ml-auto w-32 border-y border-white py-3 text-white"
-      >
-        {isSubmitting ? "SENDING..." : "SEND"}
-      </button>
+      <div className="flex justify-end md:-mt-4">
+        <AnimatedButton className="w-32">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full py-3 text-center text-white disabled:opacity-50"
+          >
+            {isSubmitting ? "SENDING..." : "SEND"}
+          </button>
+        </AnimatedButton>
+      </div>
     </form>
   );
 }
