@@ -30,7 +30,7 @@ const TableMap = ({ setSelectedTable, selectedTable, bookedTables }) => {
             <button
               type="button"
               disabled={isBooked}
-              className={`w-full p-3 border-2 ${
+              className={` relative w-full p-3 border-2 ${
                 isBooked
                   ? "opacity-30 cursor-not-allowed border-transparent"
                   : selectedTable === table.number
@@ -41,8 +41,12 @@ const TableMap = ({ setSelectedTable, selectedTable, bookedTables }) => {
               aria-pressed={selectedTable === table.number}
               aria-label={`Table ${table.number}${isBooked ? ", booked" : ", available"}`}
             >
-              {table.number}
-              <img src={table.image} alt="" />
+              <div className="relative mx-auto w-fit">
+                <img src={table.image} alt="" className="block" />
+                <span className="pointer-events-none absolute items-center left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-(--font-weight-bold)">
+                  {table.number}
+                </span>
+              </div>
             </button>
           </li>
         );
