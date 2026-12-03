@@ -12,6 +12,11 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-pink-500);
+  outline-offset: 4px;
+}
+
 @theme inline {
   --color-background: var(--color-black);
   --color-primary: var(--color-pink-500);
@@ -41,5 +46,17 @@ a {
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-body);
     letter-spacing: var(--letter-spacing-normal);
+  }
+}
+
+
+/*Løsning fra AI da der var udfordringer med at få loading spinner til at animere */
+@keyframes react-spinners-FadeLoader-fade {
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 1;
   }
 }

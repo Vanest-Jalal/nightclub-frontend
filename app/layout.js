@@ -1,6 +1,6 @@
 import { Ubuntu } from "next/font/google";
 import "./styles/globals.css";
-import Header from "../components/shared/Header";
+import ConditionalHeader from "../components/shared/ConditionalHeader";
 import Footer from "../components/shared/Footer";
 import { Toaster } from "sonner";
 
@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={ubuntu.className}>
-        <Header />
+        <ConditionalHeader />
         {children}
         <Footer />
         <Toaster position="top-right" richColors />
