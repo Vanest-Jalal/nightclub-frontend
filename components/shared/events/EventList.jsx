@@ -1,13 +1,9 @@
-import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import AnimatedButton from "./AnimatedButton";
 
 const EventList = ({ currentPage }) => {
-  return (
-    <Suspense fallback={<div>Loading events...</div>}>
-      <FetchEvents currentPage={currentPage} />
-    </Suspense>
-  );
+  return <FetchEvents currentPage={currentPage} />;
 };
 
 const FetchEvents = async ({ currentPage }) => {
@@ -25,71 +21,33 @@ const FetchEvents = async ({ currentPage }) => {
     return <p>Could not get events</p>;
   }
 
-  const eventImages = [
-    "/assets/content-img/blog_full1.jpg",
-    "/assets/content-img/blog_full2.jpg",
-    "/assets/content-img/blog_full3.jpg",
-  ];
+  return events.map((event) => (
+    <article key={event.id} className="group lg:flex lg:even:flex-row-reverse">
+      <Image
+        src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`}
+        alt={event.asset.alt}
+        width={event.asset.width}
+        height={event.asset.height}
+        className="w-full aspect-video object-cover lg:w-1/2 object-top"
+      />
+      <div className="px-6 pt-9 lg:w-1/2 lg:pl-9 lg:pr-[12.5%] lg:group-even:pl-[12.5%] lg:group-even:pr-9">
+        <h2 className="uppercase">{event.title}</h2>
 
-  return (
-    <section>
-      {events.map((event) => {
-        let eventImage;
+        <p className="text-gray-400 mb-8">{event.description}</p>
 
-        if (event.id <= 3) {
-          eventImage = eventImages[event.id - 1];
-        } else {
-          eventImage = `${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`;
-        }
-
-        return (
-          <article
-            key={event.id}
-            className="group lg:flex lg:even:flex-row-reverse"
-          >
-            <img
-              src={eventImage}
-              alt={event.title}
-              className="w-full object-cover lg:w-1/2"
-            />
-            <div className="px-6 pt-9 lg:w-1/2 lg:pl-9 lg:pr-40 lg:group-even:pl-40 lg:group-even:pr-9">
-              <h2 className="uppercase">{event.title}</h2>
-
-              <h3 className="uppercase my-2">
-                <span className="text-pink-500">
-                  {new Date(event.date).toLocaleDateString("en-GB", {
-                    month: "long",
-                    day: "numeric",
-                  })}
-                  {" · "}
-                  {new Date(event.date).toLocaleTimeString("en-GB", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                  {" | "}
-                </span>
-                {event.location}
-              </h3>
-
-              <p className="text-gray-400 mb-8">{event.description}</p>
-
-              <div className="w-45 mx-auto lg:mr-0">
-                {" "}
-                <AnimatedButton>
-                  <Link
-                    href={`/events/${event.slug}`}
-                    className="flex h-[61px] mb-31 items-center justify-center transition-colors duration-300 hover:!text-pink-500"
-                  >
-                    READ MORE
-                  </Link>
-                </AnimatedButton>
-              </div>
-            </div>
-          </article>
-        );
-      })}
-    </section>
-  );
+        <div className="w-45 mx-auto lg:mr-0">
+          <AnimatedButton>
+            <Link
+              href={`/events/${event.slug}`}
+              className="flex w-full items-center justify-center py-3 uppercase text-white transition-colors duration-300 hover:text-pink-500"
+            >
+              Read More
+            </Link>
+          </AnimatedButton>
+        </div>
+      </div>
+    </article>
+  ));
 };
 
 export default EventList;
