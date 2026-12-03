@@ -15,11 +15,15 @@ const Footer = () => {
         backgroundImage: "url('/assets/bg/footerbg.jpg')",
       }}
     >
-      <div className="absolute inset-0 bg-black/90"></div>
+      {/* Baggrundsoverlay */}
+      <div className="absolute inset-0 bg-(--color-black)/90"></div>
+
       <div className="relative z-10 pt-12 lg:px-14">
         <div className="lg:grid lg:grid-cols-3 lg:gap-8">
+          {/* Kontaktinformation */}
           <div className="text-center space-y-8 lg:text-left">
             <div>
+              {/* Logo */}
               <Image
                 src="/assets/Logo.png"
                 alt="Logo"
@@ -27,6 +31,7 @@ const Footer = () => {
                 height={46}
                 className="m-auto mb-12 lg:ml-0"
               />
+              {/* Adresse */}
               <h2 className="mb-2 uppercase text-(--color-pink-500)">
                 Location
               </h2>
@@ -39,6 +44,8 @@ const Footer = () => {
                 </span>
               </address>
             </div>
+
+            {/* Åbningstider */}
             <div className="space-y-2 uppercase text-(length:--font-size-body)">
               <h2 className="text-(--color-pink-500)">
                 Opening hours
@@ -52,7 +59,9 @@ const Footer = () => {
             </div>
           </div>
 
+          {/* Nyheder og opslag */}
           <div className="hidden lg:col-span-2 lg:grid lg:grid-cols-2 lg:gap-8">
+            {/* Nyheder */}
             <div>
               <h2 className="mb-8 uppercase text-(--color-pink-500)">
                 News
@@ -71,6 +80,8 @@ const Footer = () => {
                 />
               </div>
             </div>
+
+            {/* Seneste opslag */}
             <div>
               <h2 className="mb-8 uppercase text-(--color-pink-500)">
                 Recent Posts
@@ -92,6 +103,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-16 grid text-center text-(--color-gray-500) lg:text-left lg:grid-cols-3 lg:mb-8 lg:items-end">
+          {/* Rettigheder */}
           <div className="mt-8 lg:mt-0 lg:flex lg:items-center lg:mb-3">
             <p>Night Club</p>
             <span className="hidden lg:inline lg:mx-2">
@@ -100,6 +112,7 @@ const Footer = () => {
             <p>All Rights Reserved</p>
           </div>
 
+          {/* Sociale medier */}
           <div className="order-first space-y-4 lg:order-none lg:text-center">
             <h2 className="text-(--color-white) text-(length:--font-size-body)">
               Stay Connected With Us
@@ -117,6 +130,7 @@ const Footer = () => {
             </div>
           </div>
 
+          {/* Copyright */}
           <p className="mt-8 pb-8 lg:mt-0 lg:pb-0 lg:text-right">
             Copyright © NightClub
           </p>
