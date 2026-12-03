@@ -1,18 +1,13 @@
-import Loading from "@/components/shared/Loading";
 import Link from "next/link";
 import { GoArrowLeft } from "react-icons/go";
 import PageHero from "@/components/shared/PageHero";
 import EventDetail from "@/components/shared/event-detail/EventDetail";
 import CommentList from "@/components/shared/event-detail/CommentList";
 import CommentForm from "@/components/shared/event-detail/CommentForm";
-import { Suspense } from "react";
+
 
 const EventDetailPage = ({ params }) => {
-  return (
-     <Suspense fallback={<Loading />}>
-      <FetchEvent params={params} />
-    </Suspense>
-  );
+  return <FetchEvent params={params} />;
 };
 
 async function FetchEvent({ params }) {
