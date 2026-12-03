@@ -87,7 +87,7 @@ export default async function Home() {
           </Link>
           <Link
             href="/booking"
-            className="uppercase border px-3 py-2 bg-[image:var(--gradient-hero)]"
+            className="uppercase border px-3 py-2 bg-[image:var(--gradient-hero)] bg-size-[200%_100%] bg-left hover:bg-right transition-[background-position] duration-500"
           >
             Book Table
           </Link>
