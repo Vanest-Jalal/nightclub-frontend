@@ -68,7 +68,7 @@ export default async function Home() {
           height={50}
           className="z-10"
         />
-        <p className="uppercase z-10 text-(--color-white) tracking-(--letter-spacing-hero-tagline) text-(length:--font-size-hero-tagline) mt-4">
+        <p className="uppercase z-10 text-[0.8125rem] text-(--color-white) tracking-(--letter-spacing-hero-tagline) lg:text-(length:--font-size-hero-tagline) mt-4">
           Have A Good Time
         </p>
         <Image
