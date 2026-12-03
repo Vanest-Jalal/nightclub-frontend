@@ -30,13 +30,15 @@ const Header = () => {
         className="flex w-full items-center justify-between"
       >
         {/* Logo */}
-        <Image
-          src="/assets/Logo.png"
-          alt="Logo"
-          width={189}
-          height={46}
-          className="lg:ml-20"
-        />
+        <Link href="/">
+          <Image
+            src="/assets/Logo.png"
+            alt="Logo"
+            width={189}
+            height={46}
+            className="lg:ml-20"
+          />
+        </Link>
 
         {/* Burgerikon */}
         <button
