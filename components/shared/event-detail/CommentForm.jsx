@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "sonner";
 import { useActionState, useState, useEffect } from "react";
 import { postComment } from "@/actions/actions";
 import { initialComment } from "@/schemas/commentSchema";
@@ -11,9 +12,15 @@ const CommentForm = ({ eventId }) => {
   });
 
   const [formFields, setFormFields] = useState(initialComment);
-  useEffect(() => {
-    if (state.success) setFormFields(initialComment);
-  }, [state]);
+
+ useEffect(() => {
+  if (state.success) {
+    toast.success(state.message);
+    setFormFields(initialComment);
+  } else if (state.message) {
+    toast.error(state.message);
+  }
+}, [state]);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -27,17 +34,6 @@ const CommentForm = ({ eventId }) => {
   return (
     <section className="px-6 pt-4 pb-13 lg:px-[12.5%] lg:pb-24 ">
       <h2 className="mb-7 lg:mb-14">LEAVE A COMMENT</h2>
-      {state.message && (
-        <div
-          className={
-            state.success
-              ? "text-green-400 mb-3 text-xl lg:text-2xl"
-              : "text-red-400 mb-3"
-          }
-        >
-          {state.message}
-        </div>
-      )}
 
       <form className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-6">
         <input type="hidden" name="eventId" value={eventId} />
@@ -53,7 +49,7 @@ const CommentForm = ({ eventId }) => {
             className="w-full border p-3 h-14 placeholder:text-white lg:h-22 lg:px-6"
           />
           {state.fieldErrors?.name?.[0] && (
-            <p className="text-red-500 mt-1">{state.fieldErrors.name[0]}</p>
+            <p className="text-pink-500 mt-1">{state.fieldErrors.name[0]}</p>
           )}
         </div>
 
@@ -68,7 +64,7 @@ const CommentForm = ({ eventId }) => {
             className="w-full border p-3 h-14 placeholder:text-white lg:h-22 lg:px-6"
           />
           {state.fieldErrors?.email?.[0] && (
-            <p className="text-red-500 mt-1">{state.fieldErrors.email[0]}</p>
+            <p className="text-pink-500 mt-1">{state.fieldErrors.email[0]}</p>
           )}
         </div>
 
@@ -82,7 +78,7 @@ const CommentForm = ({ eventId }) => {
             className="w-full border p-3 h-92 placeholder:text-white lg:px-6 lg:py-8"
           />
           {state.fieldErrors?.content?.[0] && (
-            <p className="text-red-500 mt-1">{state.fieldErrors.content[0]}</p>
+            <p className="text-pink-500 mt-1">{state.fieldErrors.content[0]}</p>
           )}
         </div>
 
