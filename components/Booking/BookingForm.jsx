@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { createReservation } from "@/app/booking/actions";
 import { z } from "zod";
 import { toast } from "sonner";
+import AnimatedButton from "@/components/shared/events/AnimatedButton";
 
 const reservationSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters"),
@@ -89,7 +90,7 @@ const BookingForm = ({
         />
 
         {errors.name && (
-          <p className="text-red-500 text-sm">{errors.name.message}</p>
+          <p className="text-pink-500 text-sm">{errors.name.message}</p>
         )}
       </div>
 
@@ -103,7 +104,7 @@ const BookingForm = ({
         />
 
         {errors.email && (
-          <p className="text-red-500 text-sm">{errors.email.message}</p>
+          <p className="text-pink-500 text-sm">{errors.email.message}</p>
         )}
       </div>
 
@@ -145,7 +146,7 @@ const BookingForm = ({
         />
 
         {errors.guests && (
-          <p className="text-red-500 text-sm">{errors.guests.message}</p>
+          <p className="text-pink-500 text-sm">{errors.guests.message}</p>
         )}
       </div>
 
@@ -169,7 +170,7 @@ const BookingForm = ({
         />
 
         {errors.phone && (
-          <p className="text-red-500 text-sm">{errors.phone.message}</p>
+          <p className="text-pink-500 text-sm">{errors.phone.message}</p>
         )}
       </div>
 
@@ -180,13 +181,17 @@ const BookingForm = ({
         className="border p-3 min-h-40 placeholder:text-white md:col-span-2"
       />
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="justify-self-end border-y my-2 md:col-span-2 disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {isSubmitting ? "RESERVING..." : "RESERVE"}
-      </button>
+      <div className="md:col-span-2 flex justify-end">
+        <AnimatedButton className="w-45 mx-auto lg:mr-0 lg:mt-30">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full py-3 text-white disabled:opacity-50"
+          >
+            {isSubmitting ? "RESERVING..." : "RESERVE"}
+          </button>
+        </AnimatedButton>
+      </div>
     </form>
   );
 };
