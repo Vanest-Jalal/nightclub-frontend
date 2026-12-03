@@ -11,7 +11,7 @@ export default function WelcomeCard({
   iconSrc,
 }) {
   return (
-    <div className="lg:relative group">
+    <div className="lg:relative group overflow-hidden">
       {/* Kortets billede */}
       <Image
         src={imageSrc}
@@ -22,6 +22,9 @@ export default function WelcomeCard({
       />
       {/* Hover overlay */}
       <div className="hidden lg:flex lg:flex-col lg:items-center lg:justify-center px-6 gap-4 lg:text-center lg:absolute lg:inset-0 transition-opacity lg:group-hover:opacity-100 opacity-0 duration-300 bg-(--color-black)">
+        <div className="absolute top-0 left-0 w-20 h-20 bg-(--color-pink-500) [clip-path:polygon(0_0,_100%_0,_0_100%)]"></div>
+        <div className="absolute bottom-0 right-0 w-20 h-20 bg-(--color-pink-500) [clip-path:polygon(100%_0,100%_100%,0_100%)]"></div>
+
         {/* Ikon */}
         <Image
           src={iconSrc}
@@ -35,7 +38,9 @@ export default function WelcomeCard({
         <h3 className="text-(length:--font-size-h2)">
           {title}
         </h3>
-        <p>{description}</p>
+        <p className="translate-x-8 group-hover:translate-x-0 transition-transform duration-1500 ease-in-out">
+          {description}
+        </p>
       </div>
     </div>
   );

@@ -56,10 +56,24 @@ export default async function Home() {
 
   const testimonials = await testimonialsResponse.json();
 
+  /* Tilfældigt hero-billede ved hver sideindlæsning*/
+  const heroImages = [
+    "/assets/bg/header_bg_1.jpg",
+    "/assets/bg/header_bg_2.jpg",
+  ];
+  const randomIndex = Math.floor(
+    Math.random() * heroImages.length,
+  );
+
+  const heroImage = heroImages[randomIndex];
+
   return (
     <main>
       {/* Hero */}
-      <section className="relative h-screen bg-[url(/assets/bg/header_bg_2.jpg)] bg-cover bg-center flex flex-col items-center justify-center">
+      <section
+        className="relative h-screen bg-cover bg-center flex flex-col items-center justify-center"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      >
         <div className="absolute inset-0 bg-(--color-black)/60"></div>
         <Image
           src="/assets/icon/Logo.svg"

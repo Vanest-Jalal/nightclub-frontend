@@ -79,7 +79,7 @@ export default function Newsletter() {
         </button>
       </form>
       {/* Feedback til brugeren*/}
-      <p>{message}</p>
+      <p className="text-(--color-pink-500)">{message}</p>
     </section>
   );
 }
