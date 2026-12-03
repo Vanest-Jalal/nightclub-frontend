@@ -33,7 +33,7 @@ async function FetchEvent({ params }) {
 
       <EventDetail event={event} />
       <CommentList eventId={event.id} />
-      <CommentForm />
+      <CommentForm eventId={event.id} />
     </main>
   );
 }
