@@ -1,3 +1,4 @@
+import Loading from "../Loading";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,7 +6,7 @@ import AnimatedButton from "../AnimatedButton";
 
 const EventList = ({ currentPage }) => {
   return (
-    <Suspense fallback={<div>Loading events...</div>}>
+   <Suspense key={currentPage} fallback={<Loading />}>
       <FetchEvents currentPage={currentPage} />
     </Suspense>
   );
